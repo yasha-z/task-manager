@@ -1,0 +1,55 @@
+
+
+<form [formGroup]="form" (ngSubmit)="addTask()">
+  <input
+    type="text"
+    placeholder="Enter a task"
+    formControlName="title"
+  />
+
+  @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+    <small>Title is required.</small>
+  }
+
+  @if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
+    <small>Title can be at most 100 characters.</small>
+  }
+
+  <select formControlName="priority">
+    <option value="" disabled>Select priority</option>
+    @for (priority of priorities; track priority) {
+      <option [value]="priority">{{ priority }}</option>
+    }
+  </select>
+
+  @if (form.controls.priority.touched && form.controls.priority.hasError('required')) {
+    <small>Priority is required.</small>
+  }
+
+  <!-- jab loading horhi hogi | form invalid hoga toh add task button disabled hoga -->
+  <button type="submit" [disabled]="loading || form.invalid">
+    Add Task
+  </button>
+</form>
+
+@if (loading) {
+  <p>Loading tasks...</p>
+}
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+<p>Total tasks: {{ taskCount() }}</p>
+
+@if (!loading && tasks().length === 0) {
+  <p>No tasks available.</p>
+} @else if (!loading) {
+  @for (task of tasks(); track task.id) {
+    <app-task-item
+      [task]="task"
+      (taskToggle)="toggleTask($event)"
+      (taskRemove)="deleteTask($event)">
+    </app-task-item>
+  }
+}

@@ -1,0 +1,53 @@
+.task-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem 1rem;
+	border-radius: 0.75rem;
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+}
+
+.task-item label {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex: 1;
+}
+
+.completed {
+	text-decoration: line-through;
+	color: #6b7280;
+}
+
+.priority-badge {
+	font-size: 0.85rem;
+	white-space: nowrap;
+}
+
+.priority-chip {
+	padding: 0.25rem 0.6rem;
+	border-radius: 999px;
+	font-weight: 600;
+}
+
+.priority-low {
+	background: #e7f7ef;
+	color: #1f7a45;
+}
+
+.priority-medium {
+	background: #fff4db;
+	color: #9a5b00;
+}
+
+.priority-high {
+	background: #fde8e8;
+	color: #b42318;
+}
+
+.priority-unknown {
+	background: #eef2ff;
+	color: #4338ca;
+}
+

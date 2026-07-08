@@ -1,0 +1,37 @@
+<h2>Edit Task</h2>
+
+<a [routerLink]="['/tasks']">Back to list</a>
+
+@if (loading) {
+	<p>Loading task...</p>
+}
+
+@if (errorMessage) {
+	<p class="error">{{ errorMessage }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="saveTask()">
+	<label for="title">Title</label>
+	<input id="title" type="text" formControlName="title" />
+
+	@if (form.controls.title.touched && form.controls.title.hasError('required')) {
+		<small>Title is required.</small>
+	}
+	@if (form.controls.title.touched && form.controls.title.hasError('maxlength')) {
+		<small>Title can be at most 100 characters.</small>
+	}
+
+	<label for="priority">Priority</label>
+	<select id="priority" formControlName="priority">
+		<option value="" disabled>Select priority</option>
+		<option value="Low">Low</option>
+		<option value="Medium">Medium</option>
+		<option value="High">High</option>
+	</select>
+
+	@if (form.controls.priority.touched && form.controls.priority.hasError('required')) {
+		<small>Priority is required.</small>
+	}
+
+	<button type="submit" [disabled]="saving || form.invalid">Save</button>
+</form>

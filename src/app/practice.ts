@@ -19,7 +19,7 @@ enum InternshipStatus {
   Rejected
 }
 
-let status1 = InternshipStatus.Applied;
+const status1 = InternshipStatus.Applied;
 
 console.log(status1);
 
@@ -31,10 +31,12 @@ console.log(displayData("Angular"));
 console.log(displayData(100));
 console.log(displayData(true));
 
+
+
 export interface SimpleTask {
   id: number;
   title: string;
-  isComplete: Boolean;
+  isComplete: boolean;
   priority?: string; //the ? indicates that the property is optional
 }
 
@@ -70,5 +72,5 @@ export class Developer {
   
 }
 
-let developer = new Developer('Yasha', 'Frontend Developer');
+const developer = new Developer('Yasha', 'Frontend Developer');
 console.log(developer.getDeveloperInfo());
